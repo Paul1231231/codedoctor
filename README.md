@@ -31,7 +31,7 @@ Isolated Docker Sandbox (python:3.12-slim, non-root `sandboxuser`, pytest)
   │
   ▼
 Verified Fix + Langfuse Trace
-
+```
 Tech Stack
 
 Layer	Technology
