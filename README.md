@@ -43,7 +43,7 @@ LLM Gateway	LiteLLM Proxy, OpenAI-compatible client
 Safety & Validation	Guardrails AI (Prompt Injection Detector, PII Detector)
 Observability & Memory	Langfuse, SQLite playbook store
 Tooling & Testing	Python 3.12+, uv, pytest, pytest-asyncio, httpx
-
+```Text
 Project Structure
 
 codedoctor/
@@ -66,7 +66,7 @@ codedoctor/
 ├── docker-compose.yml      # Local Redis service with AOF and healthcheck
 ├── pyproject.toml          # Project metadata and dependencies
 └── uv.lock                 # Locked dependency versions
-
+```
 Getting Started
 
 Prerequisites
