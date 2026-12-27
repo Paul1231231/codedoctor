@@ -9,18 +9,7 @@ prompt_injection_guard = Guard().use(
 )
 
 # Check text for sensitive personal information.
-pii_guard = Guard().use(
-    DetectPII(
-        [
-            "EMAIL_ADDRESS",
-            "PHONE_NUMBER",
-            "PERSON",
-            "CREDIT_CARD",
-            "IP_ADDRESS",
-        ],
-        on_fail=OnFailAction.EXCEPTION,
-    )
-)
+pii_guard = Guard().use(DetectPII)
 
 
 def check_prompt_injection(text: str) -> None:

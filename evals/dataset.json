@@ -1,0 +1,52 @@
+[
+  {
+    "id": "bug_01_off_by_one",
+    "category": "logic",
+    "source_files": {
+      "pagination.py": "def paginate(items, page, size):\n    start = page * size\n    return items[start:start + size]\n"
+    },
+    "test_files": {
+      "test_pagination.py": "from pagination import paginate\ndef test_first_page():\n    assert paginate([1, 2, 3, 4, 5], page=1, size=2) == [1, 2]\ndef test_second_page():\n    assert paginate([1, 2, 3, 4, 5], page=2, size=2) == [3, 4]\n"
+    }
+  },
+  {
+    "id": "bug_02_mutable_default",
+    "category": "python_gotcha",
+    "source_files": {
+      "cart.py": "def add_item(item, cart=[]):\n    cart.append(item)\n    return cart\n"
+    },
+    "test_files": {
+      "test_cart.py": "from cart import add_item\ndef test_isolated_carts():\n    c1 = add_item('apple')\n    c2 = add_item('banana')\n    assert c1 == ['apple']\n    assert c2 == ['banana']\n"
+    }
+  },
+  {
+    "id": "bug_03_zero_division",
+    "category": "edge_case",
+    "source_files": {
+      "stats.py": "def mean(values):\n    return sum(values) / len(values)\n"
+    },
+    "test_files": {
+      "test_stats.py": "from stats import mean\ndef test_empty():\n    assert mean([]) == 0.0\ndef test_normal():\n    assert mean([2, 4, 6]) == 4.0\n"
+    }
+  },
+  {
+    "id": "bug_04_key_error",
+    "category": "data_handling",
+    "source_files": {
+      "counter.py": "def count_words(words):\n    counts = {}\n    for w in words:\n        counts[w] += 1\n    return counts\n"
+    },
+    "test_files": {
+      "test_counter.py": "from counter import count_words\ndef test_counts():\n    assert count_words(['a', 'b', 'a']) == {'a': 2, 'b': 1}\n"
+    }
+  },
+  {
+    "id": "bug_05_float_rounding",
+    "category": "numeric",
+    "source_files": {
+      "pricing.py": "def apply_discount(price, pct):\n    return price - price * pct\n"
+    },
+    "test_files": {
+      "test_pricing.py": "from pricing import apply_discount\ndef test_discount():\n    assert apply_discount(100.0, 20) == 80.0\ndef test_zero():\n    assert apply_discount(50.0, 0) == 50.0\n"
+    }
+  }
+]
